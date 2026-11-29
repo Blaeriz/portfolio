@@ -2,3 +2,8 @@
   command = "npm run build"
   publish = "build"
 branch = "master"
+# Old resume link; the PDF is now served as a static file.
+[[redirects]]
+  from = "/download_resume"
+  to = "/Hrishikesh_Pingle.pdf"
+  status = 302
