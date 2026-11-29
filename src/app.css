@@ -1,47 +1,87 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
 
-body::-webkit-scrollbar {
-  display: none; /* Hide scrollbar for Chrome, Safari, and Edge */
+:root {
+  --bg: #f6f5f1;
+  --panel: #ffffff;
+  --line: #dcd9d2;
+  --grid: rgba(22, 23, 26, 0.05);
+  --text: #16171a;
+  --muted: #5d6067;
+  --accent: #a65f00;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: light;
 }
 
-html,
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a0b0d;
+    --panel: #111316;
+    --line: #24272c;
+    --grid: rgba(230, 228, 223, 0.045);
+    --text: #e6e4df;
+    --muted: #8d9199;
+    --accent: #e8a33d;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0a0b0d;
+  --panel: #111316;
+  --line: #24272c;
+  --grid: rgba(230, 228, 223, 0.045);
+  --text: #e6e4df;
+  --muted: #8d9199;
+  --accent: #e8a33d;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
-  padding: 0;
-  height: 100%;
-  background-color: #201e1e;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
-body {
-  overflow-y: none;
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+  transition: color 120ms ease, text-decoration-color 120ms ease;
 }
 
-.animate-charcter {
-  text-transform: uppercase;
-  background-image: linear-gradient(
-    -225deg,
-    #232226 0%,
-    #d5cbd1 40%,
-    #d5cbd1 60%,
-    #d5cbd1 100%
-  );
-  background-size: auto auto;
-  background-clip: border-box;
-  background-size: 200% auto;
-  color: #fff;
-  background-clip: text;
-  /* text-fill-color: transparent; */
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: textclip 3s linear infinite;
-  /* display: inline-block;
-      font-size: 190px; */
+a:hover,
+a:focus-visible {
+  color: var(--accent);
+  text-decoration-color: currentColor;
 }
 
-@keyframes textclip {
-  to {
-    background-position: 200% center;
-  }
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
 }
